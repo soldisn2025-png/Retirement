@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080C14;
+  --surface: #0A1020;
+  --border: #1E293B;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: #E2E8F0;
+  font-family: 'DM Mono', 'Courier New', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+@layer components {
+  /* Dark surface card */
+  .card {
+    @apply bg-[#0A1020] border border-[#1E293B] rounded-xl p-5 flex flex-col gap-3;
+  }
+
+  .panel-label {
+    @apply text-[10px] tracking-[0.2em] text-slate-500 uppercase font-medium;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold tracking-tight text-slate-50;
+  }
+
+  .stat-label {
+    @apply text-[11px] text-slate-400;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-md transition-colors;
+  }
+
+  .btn-ghost {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-md transition-colors;
+  }
+}
